@@ -1,0 +1,17 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")   // Railway dan olingan to‘liq URL
+}
+
+model Workshop {
+  id           Int     @id @default(autoincrement())
+  title        String
+  image        String
+  location     String
+  time         String @default(dbgenerated("CURRENT_TIME"))
+  description  String
+}
